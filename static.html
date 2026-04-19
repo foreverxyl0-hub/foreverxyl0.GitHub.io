@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitZone - 健身房官方网站</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'lime-green': '#84cc16',
+                        'energetic-orange': '#f97316',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                },
+            }
+        }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            background-image: linear-gradient(to right, #84cc16, #f97316);
+        }
+
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .fade-in-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .class-card {
+            transition: all 0.3s ease;
+        }
+
+        .class-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <a href="#hero" class="flex items-center space-x-2">
+                    <i data-lucide="dumbbell" class="w-8 h-8 text-lime-green"></i>
+                    <span class="text-xl md:text-2xl font-bold text-white">FitZone</span>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#hero" class="text-gray-300 hover:text-lime-green transition-colors duration-200 font-medium">首页</a>
+                    <a href="#classes" class="text-gray-300 hover:text-lime-green transition-colors duration-200 font-medium">课程</a>
+                    <a href="#bmi" class="text-gray-300 hover:text-lime-green transition-colors duration-200 font-medium">工具</a>
+                    <a href="#footer" class="text-gray-300 hover:text-lime-green transition-colors duration-200 font-medium">联系我们</a>
+                    <a href="#bmi" class="bg-lime-green text-gray-900 px-6 py-2 rounded-full font-semibold hover:bg-lime-400 transition-all duration-200 shadow-lg shadow-lime-green/20">立即加入</a>
+                </div>
+                <button id="mobile-menu-button" class="md:hidden text-white p-2">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div id="mobile-menu" class="md:hidden bg-gray-900/95 backdrop-blur-md pb-4 hidden">
+                <a href="#hero" class="block py-3 px-4 text-gray-300 hover:text-lime-green transition-colors duration-200">首页</a>
+                <a href="#classes" class="block py-3 px-4 text-gray-300 hover:text-lime-green transition-colors duration-200">课程</a>
+                <a href="#bmi" class="block py-3 px-4 text-gray-300 hover:text-lime-green transition-colors duration-200">工具</a>
+                <a href="#footer" class="block py-3 px-4 text-gray-300 hover:text-lime-green transition-colors duration-200">联系我们</a>
+                <a href="#bmi" class="block mx-4 mt-2 bg-lime-green text-gray-900 px-6 py-3 rounded-full font-semibold text-center">立即加入</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
+            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1920&q=80')] bg-cover bg-center opacity-20"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/80 to-gray-900/60"></div>
+        </div>
+        <div class="relative z-10 max-w-5xl mx-auto px-4 text-center">
+            <div class="fade-in-section">
+                <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white leading-tight mb-6">
+                    Transform Your Body，<br>
+                    <span class="text-gradient">Transform Your Life</span>
+                </h1>
+            </div>
+            <div class="fade-in-section">
+                <p class="text-lg sm:text-xl md:text-2xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                    释放你的潜能，遇见更好的自己
+                </p>
+            </div>
+            <div class="fade-in-section">
+                <a href="#classes" class="inline-block bg-lime-green text-gray-900 px-8 sm:px-10 py-4 sm:py-5 rounded-full text-lg sm:text-xl font-bold hover:bg-lime-400 transition-all duration-300 shadow-xl shadow-lime-green/30 transform hover:scale-105">
+                    探索课程
+                </a>
+            </div>
+            <div class="fade-in-section mt-16">
+                <a href="#classes" class="text-gray-400 hover:text-lime-green transition-colors duration-200 inline-flex items-center gap-2">
+                    <span>查看课程详情</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 animate-bounce"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="classes" class="py-16 md:py-24 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 md:mb-16 fade-in-section">
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">核心课程</h2>
+                <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto">
+                    专业教练团队，多元化课程选择，满足你的各种健身需求
+                </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                <div class="fade-in-section class-card relative bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 md:p-8 border border-gray-700 hover:border-lime-green transition-all duration-300 hover:shadow-xl hover:shadow-lime-green/10 overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-lime-green/5 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 md:w-16 md:h-16 bg-lime-green/10 rounded-xl flex items-center justify-center mb-4 md:mb-6 hover:bg-lime-green/20 hover:scale-110 transition-all duration-300">
+                            <i data-lucide="dumbbell" class="w-7 h-7 md:w-8 md:h-8 text-lime-green"></i>
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-bold text-white mb-3">力量训练</h3>
+                        <p class="text-gray-400 hover:text-gray-300 transition-colors duration-300">
+                            专业器械指导，打造完美肌肉线条，提升核心力量
+                        </p>
+                        <button onclick="showClassDetails('力量训练')" class="mt-6 bg-lime-green/10 text-lime-green px-4 py-2 rounded-lg font-medium hover:bg-lime-green/20 transition-colors duration-200">
+                            查看详情
+                        </button>
+                    </div>
+                </div>
+                <div class="fade-in-section class-card relative bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 md:p-8 border border-gray-700 hover:border-lime-green transition-all duration-300 hover:shadow-xl hover:shadow-lime-green/10 overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-lime-green/5 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 md:w-16 md:h-16 bg-lime-green/10 rounded-xl flex items-center justify-center mb-4 md:mb-6 hover:bg-lime-green/20 hover:scale-110 transition-all duration-300">
+                            <i data-lucide="users" class="w-7 h-7 md:w-8 md:h-8 text-lime-green"></i>
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-bold text-white mb-3">普拉提</h3>
+                        <p class="text-gray-400 hover:text-gray-300 transition-colors duration-300">
+                            身心合一，塑造优雅体态，增强柔韧性与平衡
+                        </p>
+                        <button onclick="showClassDetails('普拉提')" class="mt-6 bg-lime-green/10 text-lime-green px-4 py-2 rounded-lg font-medium hover:bg-lime-green/20 transition-colors duration-200">
+                            查看详情
+                        </button>
+                    </div>
+                </div>
+                <div class="fade-in-section class-card relative bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 md:p-8 border border-gray-700 hover:border-lime-green transition-all duration-300 hover:shadow-xl hover:shadow-lime-green/10 overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-lime-green/5 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 md:w-16 md:h-16 bg-lime-green/10 rounded-xl flex items-center justify-center mb-4 md:mb-6 hover:bg-lime-green/20 hover:scale-110 transition-all duration-300">
+                            <i data-lucide="flame" class="w-7 h-7 md:w-8 md:h-8 text-lime-green"></i>
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-bold text-white mb-3">HIIT燃脂</h3>
+                        <p class="text-gray-400 hover:text-gray-300 transition-colors duration-300">
+                            高效燃脂课程，30分钟极致挑战，甩掉多余脂肪
+                        </p>
+                        <button onclick="showClassDetails('HIIT燃脂')" class="mt-6 bg-lime-green/10 text-lime-green px-4 py-2 rounded-lg font-medium hover:bg-lime-green/20 transition-colors duration-200">
+                            查看详情
+                        </button>
+                    </div>
+                </div>
+                <div class="fade-in-section class-card relative bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 md:p-8 border border-gray-700 hover:border-lime-green transition-all duration-300 hover:shadow-xl hover:shadow-lime-green/10 overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-lime-green/5 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 md:w-16 md:h-16 bg-lime-green/10 rounded-xl flex items-center justify-center mb-4 md:mb-6 hover:bg-lime-green/20 hover:scale-110 transition-all duration-300">
+                            <i data-lucide="heart" class="w-7 h-7 md:w-8 md:h-8 text-lime-green"></i>
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-bold text-white mb-3">有氧搏击</h3>
+                        <p class="text-gray-400 hover:text-gray-300 transition-colors duration-300">
+                            拳击与有氧结合，释放压力，燃烧卡路里
+                        </p>
+                        <button onclick="showClassDetails('有氧搏击')" class="mt-6 bg-lime-green/10 text-lime-green px-4 py-2 rounded-lg font-medium hover:bg-lime-green/20 transition-colors duration-200">
+                            查看详情
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="bmi" class="py-16 md:py-24 bg-gradient-to-b from-gray-900 to-gray-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 md:mb-16 fade-in-section">
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">BMI 计算器</h2>
+                <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto">
+                    了解你的身体质量指数，开启科学健身之旅
+                </p>
+            </div>
+            <div class="fade-in-section bg-gray-800/50 backdrop-blur-sm rounded-2xl md:rounded-3xl p-6 md:p-10 border border-gray-700">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-8">
+                    <div>
+                        <label class="block text-gray-300 mb-2 font-medium">身高 (cm)</label>
+                        <input type="number" id="height" placeholder="例如: 175" class="w-full bg-gray-700/50 border border-gray-600 rounded-xl px-4 py-3 md:py-4 text-white placeholder-gray-500 focus:outline-none focus:border-lime-green transition-colors duration-200">
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 mb-2 font-medium">体重 (kg)</label>
+                        <input type="number" id="weight" placeholder="例如: 70" class="w-full bg-gray-700/50 border border-gray-600 rounded-xl px-4 py-3 md:py-4 text-white placeholder-gray-500 focus:outline-none focus:border-lime-green transition-colors duration-200">
+                    </div>
+                </div>
+                <button onclick="calculateBMI()" class="w-full bg-lime-green text-gray-900 py-3 md:py-4 rounded-xl font-bold text-lg hover:bg-lime-400 transition-all duration-300 shadow-lg shadow-lime-green/20 mb-8">
+                    计算 BMI
+                </button>
+                <div id="result" class="text-center hidden">
+                    <div class="mb-6">
+                        <p class="text-gray-400 mb-2">你的 BMI 指数</p>
+                        <p id="bmi-value" class="text-5xl md:text-6xl font-bold text-white"></p>
+                    </div>
+                    <div class="bg-gray-700/50 rounded-xl p-4 md:p-6">
+                        <p id="status" class="text-white text-lg md:text-xl font-medium"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="footer" class="bg-gray-900 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i data-lucide="dumbbell" class="w-8 h-8 text-lime-green"></i>
+                        <span class="text-2xl font-bold text-white">FitZone</span>
+                    </div>
+                    <p class="text-gray-400 mb-6">专注健身，塑造更好的自己</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-gray-400 hover:bg-lime-green hover:text-gray-900 transition-all duration-200">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-gray-400 hover:bg-lime-green hover:text-gray-900 transition-all duration-200">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-gray-400 hover:bg-lime-green hover:text-gray-900 transition-all duration-200">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-4">营业时间</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 text-gray-400">
+                            <i data-lucide="clock" class="w-5 h-5 text-lime-green"></i>
+                            <span>周一 - 周五: 18:00 - 21:00</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-gray-400">
+                            <i data-lucide="clock" class="w-5 h-5 text-lime-green"></i>
+                            <span>周末: 8:00 - 22:00</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-4">联系我们</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3 text-gray-400">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-lime-green flex-shrink-0 mt-0.5"></i>
+                            <span>辽宁省沈阳市东北大学<br>风雨操场健身房</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-gray-400">
+                            <span class="text-lime-green">📞</span>
+                            <span>肖先生18905979898</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-gray-400">
+                            <span class="text-lime-green">📱</span>
+                            <span>微信同号</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+                <p class="text-gray-500">© 2026 FitZone. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 课程详情模态框 -->
+    <div id="class-modal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gray-800 rounded-2xl p-6 md:p-8 max-w-lg w-full mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h3 id="modal-title" class="text-2xl font-bold text-white"></h3>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-white">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div id="modal-content" class="text-gray-300 space-y-4 mb-6"></div>
+            <button onclick="closeModal()" class="w-full bg-lime-green text-gray-900 py-3 rounded-xl font-bold hover:bg-lime-400 transition-all duration-300">
+                关闭
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 初始化 Lucide 图标
+        lucide.createIcons();
+
+        // 导航栏吸顶效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-gray-900/95', 'backdrop-blur-md', 'shadow-lg');
+                navbar.classList.remove('bg-transparent');
+            } else {
+                navbar.classList.remove('bg-gray-900/95', 'backdrop-blur-md', 'shadow-lg');
+                navbar.classList.add('bg-transparent');
+            }
+        });
+
+        // 移动端菜单
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const icon = this.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.remove('hidden');
+                icon.setAttribute('data-lucide', 'x');
+                lucide.createIcons();
+            } else {
+                mobileMenu.classList.add('hidden');
+                icon.setAttribute('data-lucide', 'menu');
+                lucide.createIcons();
+            }
+        });
+
+        // 滚动动画
+        const fadeElements = document.querySelectorAll('.fade-in-section');
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            },
+            { threshold: 0.1 }
+        );
+
+        fadeElements.forEach(element => {
+            observer.observe(element);
+        });
+
+        // BMI 计算器
+        function calculateBMI() {
+            const height = parseFloat(document.getElementById('height').value);
+            const weight = parseFloat(document.getElementById('weight').value);
+            const result = document.getElementById('result');
+            const bmiValue = document.getElementById('bmi-value');
+            const status = document.getElementById('status');
+
+            if (!height || !weight) {
+                alert('请输入身高和体重');
+                return;
+            }
+
+            const heightInMeters = height / 100;
+            const bmi = (weight / (heightInMeters * heightInMeters)).toFixed(1);
+            
+            bmiValue.textContent = bmi;
+            
+            let statusText = '';
+            let statusClass = '';
+            
+            if (bmi < 18.5) {
+                statusText = '偏瘦 - 建议加强营养摄入';
+                statusClass = 'text-blue-400';
+            } else if (bmi < 24) {
+                statusText = '正常 - 保持当前生活习惯';
+                statusClass = 'text-lime-green';
+            } else if (bmi < 28) {
+                statusText = '超重 - 建议增加运动量';
+                statusClass = 'text-energetic-orange';
+            } else {
+                statusText = '肥胖 - 请咨询专业教练';
+                statusClass = 'text-red-500';
+            }
+            
+            status.textContent = statusText;
+            bmiValue.className = `text-5xl md:text-6xl font-bold ${statusClass}`;
+            result.classList.remove('hidden');
+        }
+
+        // 课程详情
+        function showClassDetails(className) {
+            const modal = document.getElementById('class-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalContent = document.getElementById('modal-content');
+            
+            modalTitle.textContent = className;
+            
+            let content = '';
+            
+            switch(className) {
+                case '力量训练':
+                    content = `
+                        <div class="space-y-3">
+                            <p><strong>课程介绍：</strong>专业器械指导，打造完美肌肉线条，提升核心力量</p>
+                            <p><strong>课程时长：</strong>60分钟</p>
+                            <p><strong>适合人群：</strong>健身爱好者，想增肌塑形的人群</p>
+                            <p><strong>教练：</strong>张教练（5年经验）</p>
+                            <p><strong>上课时间：</strong>周一、三、五 19:00-20:00</p>
+                        </div>
+                    `;
+                    break;
+                case '普拉提':
+                    content = `
+                        <div class="space-y-3">
+                            <p><strong>课程介绍：</strong>身心合一，塑造优雅体态，增强柔韧性与平衡</p>
+                            <p><strong>课程时长：</strong>50分钟</p>
+                            <p><strong>适合人群：</strong>所有人群，特别是想改善体态的人</p>
+                            <p><strong>教练：</strong>李教练（3年经验）</p>
+                            <p><strong>上课时间：</strong>周二、四、六 18:00-18:50</p>
+                        </div>
+                    `;
+                    break;
+                case 'HIIT燃脂':
+                    content = `
+                        <div class="space-y-3">
+                            <p><strong>课程介绍：</strong>高效燃脂课程，30分钟极致挑战，甩掉多余脂肪</p>
+                            <p><strong>课程时长：</strong>30分钟</p>
+                            <p><strong>适合人群：</strong>想快速燃脂的人群</p>
+                            <p><strong>教练：</strong>王教练（4年经验）</p>
+                            <p><strong>上课时间：</strong>周一至周五 7:00-7:30</p>
+                        </div>
+                    `;
+                    break;
+                case '有氧搏击':
+                    content = `
+                        <div class="space-y-3">
+                            <p><strong>课程介绍：</strong>拳击与有氧结合，释放压力，燃烧卡路里</p>
+                            <p><strong>课程时长：</strong>45分钟</p>
+                            <p><strong>适合人群：</strong>想释放压力、减脂的人群</p>
+                            <p><strong>教练：</strong>刘教练（6年经验）</p>
+                            <p><strong>上课时间：</strong>周三、五、日 20:00-20:45</p>
+                        </div>
+                    `;
+                    break;
+            }
+            
+            modalContent.innerHTML = content;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // 关闭模态框
+        function closeModal() {
+            const modal = document.getElementById('class-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // 点击模态框背景关闭
+        document.getElementById('class-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
